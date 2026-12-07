@@ -126,3 +126,34 @@ const visitorQuestions = {
     sources: ['sbm', 'news']
   }
 };
+
+const exhibitionCredits = [
+  'Ana Emillyn Vieira Fernandes',
+  'Ana Irla Moura de Sales',
+  'Ana Isabelle Oliveira Garcia',
+  'Emilly Mirella Pereira de Oliveira',
+  'Flávia Celeste Moura de Oliveira',
+  'Kauã Levy Campos Fontinele',
+  'Lara Gabrielly Alves Braga',
+  'Marília Moraes Fernandes',
+  'Maria Izabelly Tomaz Brito'
+];
+
+const elizaPhotos = {
+  book: {
+    file:'assets/eliza-descolonizando-saberes.jpg', width:927, height:498,
+    title:'Eliza com o livro Descolonizando Saberes',
+    alt:'Eliza Maria Ferreira Veras da Silva, sentada, com uma blusa estampada e o livro Descolonizando Saberes nas mãos.',
+    source:'https://sbm.org.br/wp-content/uploads/2022/03/Noticiario_SBM_202203_nro041-1.pdf#page=8',
+    credit:'Noticiário da SBM, março de 2022',
+    attribution:'Fotografia de divulgação, publicada no Noticiário da SBM, edição 41, página 8. É a mesma imagem enviada para a mostra.'
+  },
+  ufba: {
+    file:'assets/eliza-acervo-ufba.jpg', width:843, height:1132,
+    title:'Retrato de Eliza no acervo do IME/UFBA',
+    alt:'Eliza Maria Ferreira Veras da Silva, sentada, usando uma blusa amarela e um colar.',
+    source:'https://abpnrevista.org.br/site/article/download/1027/1001#page=3',
+    credit:'IME/UFBA, via Revista da ABPN',
+    attribution:'Instituto de Matemática e Estatística da UFBA. Reprodução na figura 1 do artigo de Gustavo Augusto Assis Faustino, Revista da ABPN, 2020, página 686.'
+  }
+};

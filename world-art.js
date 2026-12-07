@@ -145,3 +145,70 @@ function animateWorld(ctx,area,time,opened){
     }
   }
 }
+
+function paintExhibitionArt(canvas,kind) {
+  const ctx=canvas.getContext('2d');
+  const colors={
+    map:['#294e43','#50816a','#a2bd88'],
+    thesis:['#243c48','#456578','#d1a96f'],
+    legacy:['#453f54','#685e72','#cea28c']
+  };
+  const [ground,grid,accent]=colors[kind];
+  const w=canvas.width,h=canvas.height;
+  box(ctx,0,0,w,h,ground);
+  for(let y=7;y<h;y+=12)for(let x=8;x<w;x+=12)box(ctx,x,y,1,1,grid);
+  for(const x of [3,w-6])for(const y of [3,h-5])box(ctx,x,y,3,2,accent);
+  ctx.save();
+  ctx.translate((w-168)/2,(h-66)/2);
+  if(kind==='map'){
+    box(ctx,35,15,98,43,'#203b36');
+    box(ctx,32,9,98,44,'#b79160');
+    box(ctx,34,10,95,41,'#ead1a1');
+    box(ctx,37,13,89,35,'#f0dcb0');
+    box(ctx,65,12,1,37,'#d6ba89');
+    box(ctx,94,11,1,39,'#ccaf7d');
+    polygon(ctx,[[42,23],[49,16],[59,17],[65,14],[74,19],[90,19],[87,27],[76,28],[73,38],[62,45],[54,36],[49,33],[45,28]],'#6c9673');
+    for(const [x,y] of [[52,22],[63,20],[68,29],[77,25]]){box(ctx,x-1,y-1,4,4,'#ba6a53');box(ctx,x,y,2,2,'#f6d995');}
+    for(let i=0;i<5;i++)box(ctx,77+i*6,26-i*2,3,1,'#805d50');
+    box(ctx,107,14,4,4,'#a75f4d');
+    box(ctx,111,34,10,1,'#aa946f');box(ctx,116,29,1,11,'#9c8663');
+    box(ctx,48,41,14,1,'#b49b74');
+  }else if(kind==='thesis'){
+    box(ctx,37,14,95,43,'#1b303b');box(ctx,34,10,95,43,'#a37d59');
+    box(ctx,37,13,89,36,'#324f55');box(ctx,40,15,83,31,'#395c60');
+    pixelSign(ctx,'(8-4)-2 = 2',83,20,'#eddbaf',78);
+    box(ctx,47,29,73,1,'#597d79');
+    pixelSign(ctx,'8-(4-2) = 6',83,33,'#b9d9aa',78);
+    box(ctx,116,46,8,2,'#efdeb1');
+  }else{
+    box(ctx,42,15,85,40,'#342f41');
+    box(ctx,40,13,85,39,'#b39573');
+    box(ctx,43,14,39,33,'#e5c99a');box(ctx,84,14,37,33,'#f0d8a8');
+    box(ctx,82,16,2,31,'#aa926e');
+    box(ctx,47,18,24,3,'#a27e76');box(ctx,90,18,24,3,'#829481');
+    for(const x of [48,89])for(let y=25;y<42;y+=4)box(ctx,x,y,27-(y%3)*4,1,'#ac9878');
+    box(ctx,100,46,4,8,'#a86c65');
+    pixelStack(ctx,113,54,['#917564','#829081','#a87d7b']);
+  }
+  ctx.restore();
+}
+
+function paintInterfaceArt(root=document){
+  root.querySelectorAll('[data-display-art]').forEach(canvas=>paintExhibitionArt(canvas,canvas.dataset.displayArt));
+}
+
+const elizaPixelPortrait=new Image();
+elizaPixelPortrait.src='assets/retrato-eliza.png';
+
+function drawElizaInstallation(ctx){
+  if(!elizaPixelPortrait.complete || !elizaPixelPortrait.naturalWidth)return;
+  box(ctx,44,38,30,35,'#263a3a');
+  box(ctx,45,39,27,32,'#d2b37d');
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(elizaPixelPortrait,47,41,23,23);
+  pixelSign(ctx,'ELIZA',58,65,'#332e35',21);
+  for(let x=145;x<=236;x+=4){
+    box(ctx,x,34,2,2,'#733e46');
+    if(x%3===1)box(ctx,x,35,1,1,'#d5a36e');
+  }
+}

@@ -456,6 +456,7 @@ function worldTargets(model) {
 
 function drawHall(ctx,background,model,time,position,marked,walkingTarget) {
   ctx.drawImage(background,0,0);
+  if(model.area==='hall')drawElizaInstallation(ctx);
   animateWorld(ctx,model.area,time,model.opened);
   if(!model.demo){
     const note=campusNotes[model.area], detail=campusDetail(model.area);
@@ -564,7 +565,7 @@ function mountHall(canvas,model,activate) {
   const position=model.demo?{x:192,y:157,face:1,step:0,walking:false}:runner;
   const shell=canvas.closest('[data-hall-area]');
   const button=shell.querySelector('[data-hall-interact]');
-  const gotoButton=canvas.closest('.pixel-game-layout')?.querySelector('[data-hall-walk-to]');
+  const gotoButtons=canvas.closest('.pixel-game-layout')?.querySelectorAll('[data-hall-walk-to]');
   const hint=shell.querySelector('[data-hall-context]');
   const targets=worldTargets(model);
   const marked=targets.find(target=>target.id===model.active);
@@ -742,7 +743,7 @@ function mountHall(canvas,model,activate) {
       canvas.focus({preventScroll:true});
       setDestination(target);
     };
-    gotoButton?.addEventListener('click',()=>walkInHall(gotoButton.dataset.hallWalkTo||model.active),{signal});
+    gotoButtons?.forEach(button=>button.addEventListener('click',()=>walkInHall(button.dataset.hallWalkTo||model.active),{signal}));
   }
   frameRequest=requestAnimationFrame(frame);
 }

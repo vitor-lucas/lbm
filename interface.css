@@ -1,0 +1,209 @@
+/* The fair uses a dark presentation frame and warm paper for reading. */
+:root{
+  --field:#172c30;
+  --field-deep:#102427;
+  --field-panel:#223c3b;
+  --field-border:#55756b;
+  --field-muted:#bed2c7;
+  --paper:#f2ebd9;
+  --paper-card:#fbf6e8;
+  --paper-edge:#cfc5aa;
+  --moss:#355847;
+  --bronze:#eacd8c;
+  --ink:#26382e;
+}
+.topbar{background:#13272a;border-color:#496963}
+.topbar .shell{min-height:66px}
+.topbar .brand{color:#f6f0df}
+.topbar .brand-sub{color:#c6d7c9}
+#brand-mark{background:#d9c18a;color:#233d36;box-shadow:3px 3px #5b7766}
+body[data-page="inicio"],body[data-page="jogo"]{background:var(--field);color:#f4eedc}
+body[data-page="inicio"] footer,body[data-page="jogo"] footer{background:var(--field-deep);color:var(--field-muted);border-color:var(--field-border)}
+.pixel-hero{background-color:var(--field);background-image:radial-gradient(circle,#43655c 1px,transparent 1px);background-size:21px 21px;border-bottom:1px solid #526e61}
+.pixel-hero-grid{grid-template-columns:minmax(0, .94fr) minmax(0,1.45fr);gap:clamp(26px,4.2vw,65px);padding-block:56px 48px}
+.pixel-intro{min-width:0}
+.pixel-intro h1{font-size:clamp(2.2rem,4.6vw,4.28rem);line-height:.97;letter-spacing:-.018em;text-shadow:4px 4px #2e4e45;color:#f6eddb}
+.pixel-intro h1 span{font-size:.52em;line-height:1.07;margin-top:9px;letter-spacing:0;color:#c5e1ba}
+.pixel-intro .identity{font-size:1rem;margin:21px 0 5px;color:#ebd096}
+.pixel-intro .lead{max-width:42ch;color:#d4e1d7;font-size:1rem;line-height:1.55}
+.pixel-intro .actions{margin:21px 0 17px;gap:9px}
+.pixel-intro .btn.primary{background:#e9ce8e;border-color:#efdcaa;color:#263c32;box-shadow:3px 3px #8b8057}
+.pixel-intro .btn.primary:hover{background:#f4dda5}
+.pixel-intro .btn.secondary{background:#25433f;color:#eeeede;border-color:#6c8a79}
+.pixel-intro .btn.secondary:hover{background:#38574d}
+.pixel-meta{display:flex;align-items:center;gap:9px 15px;flex-wrap:wrap}
+.pixel-stats{gap:6px 11px;color:#d0ddd2;font-size:.77rem}
+.pixel-meta .game-audio{gap:5px}
+.pixel-meta .audio-toggle,.pixel-meta .audio-mixer>summary{min-height:32px;font-size:.74rem}
+.cover-frame{margin:0;min-width:0;background:#2e4a44;border:1px solid #849482;padding:7px;box-shadow:8px 8px #102328}
+.cover-frame .hall-console{border:1px solid #789183;box-shadow:none}
+.cover-frame figcaption{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#e2e9d8;padding:8px 4px 2px;font-size:.79rem}
+.cover-frame figcaption span:last-child{color:#e8ce96;text-align:right}
+.cover-frame figcaption b{margin:0 3px}
+.collection-wrap{background:var(--paper);color:var(--ink);border-bottom:1px solid #a3a78a}
+.pixel-collection{padding-block:25px 34px}
+.collection-head h2{color:#294337;font-size:clamp(1.28rem,2.4vw,1.94rem);line-height:1.15}
+.collection-head a{color:#335b47;font-weight:700;text-underline-offset:4px}
+.collection-head a .icon{width:16px;height:16px}
+.pixel-collection .station-grid{margin-top:15px;gap:12px}
+.pixel-collection .station-link{display:block;position:relative;overflow:hidden;padding:0;border:1px solid #bab694;background:var(--paper-card);border-radius:4px;text-decoration:none;box-shadow:3px 4px #e0d8bf;color:var(--ink)}
+.pixel-collection .station-link:hover{background:#fffaea;border-color:#758c69}
+.station-link>canvas{display:block;width:100%;height:auto;aspect-ratio:192/72;image-rendering:pixelated}
+.station-copy{padding:11px 35px 14px 13px;position:relative}
+.station-context{display:block;color:#5b694e;font-size:.75rem;font-weight:700;margin-bottom:4px}
+.pixel-collection .station-link h3{font-size:1.02rem;line-height:1.25;color:#273f36}
+.pixel-collection .station-link p{color:#4b5b4d;font-size:.83rem;margin:.3rem 0 0;line-height:1.38}
+.station-launch{display:grid;place-items:center;position:absolute;top:11px;right:10px;width:23px;height:23px;border:1px solid #b4bea1;background:#e8eddb;color:#335844}
+.station-launch .icon{width:17px;height:17px}
+.pixel-game{padding-block:26px 40px}
+.game-heading{align-items:center;margin-bottom:13px}
+.game-heading p{color:#d7e4d9}
+.game-cash{background:#263e39;border:1px solid #66816e;border-left:3px solid #d5bb7f;padding:7px 11px}
+.game-cash strong{color:#f4d99d}
+.hall-console{border-color:#718b79;background:#233f3d;box-shadow:5px 5px #102427}
+.hall-header,.hall-footer{border-color:#5b7c6d;color:#d4e2d8}
+.hall-header{min-height:48px;background:#233e3a}
+.hall-header>span:first-child{font-size:.86rem;color:#f1eddb}
+.hall-header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.hall-state{color:#e4d3a2;font-size:.74rem;white-space:nowrap}
+.hall-header-tools .game-audio{gap:5px}
+.hall-header-tools .audio-toggle,.hall-header-tools .audio-mixer>summary{min-height:31px;padding:3px 7px;font-size:.75rem;background:#2b4b45}
+.hall-header-tools .audio-toggle[aria-pressed=true]{background:#badcaa;color:#214437}
+.hall-header-tools .audio-mixer>div{top:100%;right:0}
+.hall-footer{background:#203934}
+.questbook,.campus-map,.city-notebook{background:#233c3a;border-color:#628070;box-shadow:4px 4px #102528}
+.questbook{padding:13px}
+.questbook-head,.campus-map-head,.city-head{border-color:#567668}
+.quest-hint,.area-note{color:#d0dfd3}
+.questbook .quest-open{background:#eacb8c;border-color:#edda9e;color:#233c31;box-shadow:2px 2px #856d43}
+.questbook .quest-open:hover{background:#f5daa1}
+.quest-list button{padding-block:7px}
+.quest-list li{border-color:#46675b}
+.quest-list small{color:#c3d7ca}
+.journal-shortcut{background:#334e43}
+.campus-places button{background:#294743;border-color:#628071}
+.campus-places button[aria-current],.campus-places button:hover{background:#38584c;border-color:#d7b977}
+.campus-places button[aria-current] strong{color:#ecd28e}
+body[data-page="jogo"] dialog{background:#f8f1df;border-color:#6a8879}
+body[data-page="jogo"] dialog .dialog-head{background:#294842;color:#f7eed8}
+body[data-page="jogo"] dialog .dialog-close{border-color:#a0b09a}
+body[data-page="jogo"] dialog .mission-steps button[aria-pressed=true]{background:#e3edd3;border-color:#537157}
+body[data-page="exposicao"],body[data-page="minha-exposicao"],body[data-page="fontes"]{background:var(--paper)}
+.exhibit-hero,.source-hero{position:relative;border:1px solid #6c8977;border-left:5px solid #c5a36a;background:#28433d;color:#f5edde;padding:clamp(15px,3vw,28px);box-shadow:4px 4px #d9d1b9}
+.exhibit-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(140px,.65fr);align-items:center;gap:16px}
+.exhibit-hero h1,.source-hero h1{margin-bottom:7px;font-family:var(--pixel-heading);font-size:clamp(1.5rem,4.5vw,2.7rem);font-weight:400;line-height:1.1}
+.exhibit-hero .lead,.source-hero .lead{color:#dfe8d8}
+.exhibit-name{font-weight:700;color:#ead29d}
+.exhibit-hero canvas{display:block;width:100%;image-rendering:pixelated;border:1px solid #8a9e7e}
+.page-exhibit-nav{background:#eee9d7;border-color:#c3c3a6}
+.page-exhibit-nav a{color:#2b5846;text-decoration-color:#7f9b7f}
+.exhibit-page .exhibit-section{border-color:#c8c2a8}
+.exhibit-page .format-note{color:#5a674f}
+.exhibit-timeline{padding:12px 14px;background:var(--paper-card);border:1px solid #d0c7ac;align-self:start}
+.exhibit-timeline>h3{margin-bottom:10px;color:#2b483a}
+.exhibit-timeline .route-timeline{margin-bottom:0}
+.exhibit-timeline .route-timeline li:last-child{margin-bottom:0}
+.exhibit-page .exercise,.mapbox{border-color:#b5c1a3}
+.exhibit-page .mapbox{background:var(--paper-card)}
+.source-list{padding:0;list-style:none}
+.source-list li{padding:10px 12px;background:var(--paper-card);border:1px solid #d3c8ab;border-left:3px solid #809b75}
+.source-list a{font-weight:700}
+@media(max-width:1000px){
+  .pixel-hero-grid{gap:23px;padding-block:40px 34px}
+}
+@media(max-width:790px){
+  .pixel-hero-grid{grid-template-columns:1fr;gap:21px;padding-block:26px 25px}
+  .pixel-intro h1{font-size:clamp(2.18rem,8vw,4rem)}
+  .pixel-intro .identity{margin-top:12px}
+  .pixel-intro .actions{margin:17px 0 12px}
+  .pixel-collection{padding-block:21px 28px}
+  .pixel-collection .station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .game-heading h1{font-size:clamp(1.33rem,4vw,2rem)}
+  .hall-header-tools{gap:5px}
+  .hall-header>span:first-child{font-size:.76rem}
+  .hall-header-tools .audio-toggle,.hall-header-tools .audio-mixer>summary{font-size:.67rem}
+  .hall-state{font-size:.68rem}
+}
+@media(max-width:560px){
+  .topbar .shell{min-height:61px}
+  .cover-frame{box-shadow:4px 4px #102328}
+  .collection-head{align-items:flex-start}
+  .collection-head a{font-size:.75rem;white-space:normal;text-align:right}
+  .collection-head a .icon{display:none}
+  .pixel-collection .station-grid{grid-template-columns:1fr;gap:8px}
+  .pixel-collection .station-link{display:grid;grid-template-columns:minmax(92px,32%) minmax(0,1fr)}
+  .station-link>canvas{height:100%;min-height:100px;object-fit:cover}
+  .station-copy{padding:8px 29px 8px 9px}
+  .pixel-collection .station-link h3{font-size:.94rem}
+  .pixel-collection .station-link p{font-size:.77rem}
+  .station-launch{right:7px}
+  .hall-header{padding-inline:7px;flex-wrap:wrap;gap:4px;min-height:43px}
+  .hall-header-tools .audio-toggle,.hall-header-tools .audio-mixer>summary{padding:3px 5px}
+  .exhibit-hero{grid-template-columns:1fr;gap:10px}
+  .exhibit-hero canvas{max-width:280px}
+}
+@media(max-width:365px){
+  .pixel-intro h1{font-size:1.98rem}
+  .hall-header>span:first-child{width:100%}
+  .hall-header-tools{width:100%;justify-content:space-between}
+}
+.mobile-goal{display:none}
+@media(max-width:790px){
+  .pixel-game .mobile-goal{display:flex;margin-top:10px;min-height:44px;padding-inline:15px;background:#eacb8c;color:#253c32;border:1px solid #e5d49d;width:100%}
+  .pixel-game .quest-actions .quest-open{display:none}
+}
+@media(max-width:560px){
+  .pixel-intro .actions{display:grid;grid-template-columns:1fr 1fr}
+  .pixel-intro .actions .btn{min-width:0;padding-inline:6px;font-size:.82rem}
+  .pixel-intro .actions .btn .icon{display:none}
+}
+
+/* Portraits and textiles connect the exhibit's visual language to Eliza. */
+#brand-mark{overflow:hidden;background:#29433a;border:1px solid #9d926b}
+#brand-mark img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.footer-links{display:flex;flex-wrap:wrap;gap:7px 17px}
+.eliza-photo{margin:0;min-width:0;overflow:hidden;background:#f8efdb;border:1px solid #b6ab87;box-shadow:3px 4px #d9cdb1}
+.eliza-cover{background:#28413b;border-color:#889582;box-shadow:7px 7px #112729}
+.eliza-photo::before{content:"";display:block;height:9px;background:#612f39 url("assets/faixa-bordado.png") repeat-x 0 50%;image-rendering:pixelated}
+.photo-view{position:relative;display:block;width:100%;border:0;padding:0;color:#eff0db;background:#273e38;text-align:left}
+.photo-view img{display:block;width:100%;height:auto;object-fit:contain}
+.photo-view:focus-visible{z-index:1;outline-offset:-4px}
+.photo-expand{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:31px;height:31px;background:#254339;border:1px solid #dfc28b;color:#fff6db}
+.photo-expand .icon{width:18px;height:18px}
+.photo-view:hover .photo-expand{background:#4a6148}
+.eliza-photo figcaption,.eliza-enlarged figcaption{padding:9px 12px;font-size:.8rem;line-height:1.36}
+.eliza-photo figcaption strong,.eliza-enlarged figcaption strong{display:block;font-size:.93rem;margin-bottom:3px}
+.eliza-photo figcaption span,.eliza-enlarged figcaption span{display:block}
+.eliza-cover figcaption{color:#f2ead4}
+.eliza-cover figcaption a{color:#edd095}
+.eliza-gallery h2{margin-bottom:12px}
+.eliza-photo-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:13px}
+.eliza-photo-grid .photo-view img{height:clamp(155px,31vw,350px);object-fit:cover;object-position:center 24%}
+.eliza-photo-grid .eliza-photo:first-child .photo-view img{object-fit:contain}
+.embroidery-note{display:flex;align-items:flex-start;gap:12px;padding:12px 13px;background:#f7efdc;border-left:4px solid #884959;margin-top:15px}
+.embroidery-note img,.exhibit-emblem,.credit-hero img{display:block;image-rendering:pixelated}
+.embroidery-note img{width:52px;height:52px;flex:none}
+.embroidery-note h3{margin-bottom:4px}
+.exhibit-hero .exhibit-emblem{justify-self:end;width:clamp(78px,14vw,144px);height:auto;border:2px solid #a89468}
+.game-preview-section{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:25px 35px}
+.game-preview-section h2{font-family:var(--pixel-heading);font-weight:400;color:#f6eddb;font-size:clamp(1.3rem,3vw,2rem);margin-bottom:9px}
+.game-preview-section p{color:#d4e1d7;max-width:36ch}
+.eliza-enlarged{margin:5px 0 0}
+.eliza-enlarged img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#263e35}
+.credit-hero{grid-template-columns:minmax(0,1fr) auto}
+.credit-hero img{width:70px;height:70px}
+.credits-page h2{margin-bottom:9px}
+.exhibition-credits{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.exhibition-credits li{padding:9px 11px;background:#f9f1df;border:1px solid #d0c3a6;border-left:3px solid #a07071;overflow-wrap:anywhere}
+body[data-page="creditos"]{background:var(--paper)}
+@media(max-width:650px){
+  .game-preview-section{grid-template-columns:1fr;gap:12px}
+  .exhibit-hero:not(.credit-hero){grid-template-columns:minmax(0,1fr) auto}
+  .exhibit-hero .exhibit-emblem{width:68px}
+  .exhibition-credits{grid-template-columns:1fr}
+}
+@media(max-width:470px){
+  .eliza-photo-grid{grid-template-columns:1fr}
+  .eliza-photo-grid .photo-view img{height:auto;max-height:400px;object-fit:contain}
+  .game-preview-section{padding-block:20px 26px}
+}

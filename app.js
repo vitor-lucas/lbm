@@ -155,17 +155,18 @@ function campusMap() {
 
 function pageName() {
   const raw = location.hash.slice(1).split('/')[0];
-  return ['jogo','exposicao','minha-exposicao','fontes'].includes(raw) ? raw : 'inicio';
+  return ['jogo','exposicao','minha-exposicao','fontes','creditos'].includes(raw) ? raw : 'inicio';
 }
 
 function render({focus=false, scroll=false}={}) {
   const route = pageName();
   nav.innerHTML = [['inicio','Início'],['jogo','Jogo'],['exposicao','Exposição'],['fontes','Fontes']].map(([key,label])=>
     `<a href="#${key}" ${route===key || (route==='minha-exposicao' && key==='exposicao')?'aria-current="page"':''}>${label}</a>`).join('');
-  const content = route==='inicio' ? home() : route==='jogo' ? game() : route==='fontes' ? sourcePage() : exhibit(route==='minha-exposicao' && state?.opened);
+  const content = route==='inicio' ? home() : route==='jogo' ? game() : route==='fontes' ? sourcePage() : route==='creditos' ? creditsPage() : exhibit(route==='minha-exposicao' && state?.opened);
   document.body.dataset.page=route;
   main.innerHTML = content;
   paint();
+  paintInterfaceArt(main);
   paintPortraits(main);
   const demo=route==='inicio';
   const track=state?.opened&&route==='jogo'&&currentArea()==='hall'?'feira':
@@ -203,31 +204,70 @@ function refreshAt(selector) {
   main.querySelector(selector)?.focus({preventScroll:true});
 }
 
+function photoCredit(photo) {
+  return `<a href="${photo.source}" target="_blank" rel="noopener">${photo.credit}</a>`;
+}
+
+function portraitFigure(id,hero=false) {
+  const photo=elizaPhotos[id];
+  return `<figure class="eliza-photo ${hero?'eliza-cover':''}">
+    <button type="button" class="photo-view" data-photo-id="${id}" aria-label="Ampliar fotografia de Eliza Maria: ${photo.title}">
+      <img src="${photo.file}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async">
+      <span class="photo-expand" aria-hidden="true">${icon('external')}</span></button>
+    <figcaption><strong>${photo.title}</strong><span>Fonte da imagem · ${photoCredit(photo)}</span></figcaption>
+  </figure>`;
+}
+
+function photoGallery() {
+  return `<section class="exhibit-section eliza-gallery" id="retratos">
+    <h2 tabindex="-1">Retratos de Eliza Maria</h2>
+    <div class="eliza-photo-grid">${Object.keys(elizaPhotos).map(id=>portraitFigure(id)).join('')}</div>
+    <aside class="embroidery-note"><img src="assets/retrato-eliza.png" width="64" height="64" alt="">
+      <div><h3>O bordado na identidade da mostra</h3><p>O perfil publicado no Noticiário da SBM conta que Eliza Maria Ferreira Veras da Silva se dedicava a bordados e artesanato depois de se aposentar. Os detalhes da interface fazem referência a esse gosto.</p>
+      ${references(['boletim'])}</div></aside>
+  </section>`;
+}
+
+function creditsPage() {
+  return `<div class="shell page legend-page credits-page">
+    <header class="page-header exhibit-hero credit-hero"><div><h1 tabindex="-1">Créditos da mostra</h1><p class="lead">Eliza Maria — O caminho até Montpellier</p></div>
+    <img src="assets/retrato-eliza.png" width="64" height="64" alt="Retrato ilustrado de Eliza Maria em pixel art"></header>
+    <section class="block"><h2>Equipe da mostra</h2><ul class="exhibition-credits">${exhibitionCredits.map(name=>`<li>${name}</li>`).join('')}</ul></section>
+    <section class="block"><h2>Fotografias e ilustração</h2><ul class="source-list">${Object.values(elizaPhotos).map(photo=>`<li>${photoCredit(photo)}<span>${photo.attribution}</span></li>`).join('')}</ul>
+    <p>O retrato em pixel art do cabeçalho e do favicon foi desenhado para a mostra com referência na fotografia de Eliza com o livro <em>Descolonizando Saberes</em>.</p></section>
+    <div class="actions">${link('Visitar a exposição','#exposicao')}${link('Ver referências','#fontes')}</div></div>`;
+}
+
 function home() {
   const play = state ? link('Continuar jogo','#jogo','primary','arrow') : press('Jogar a história','start','primary','play');
   return `<section class="pixel-hero"><div class="shell pixel-hero-grid">
     <div class="pixel-intro">
       <h1 tabindex="-1">Eliza Maria <span>O caminho até<br class="hero-break"> Montpellier</span></h1>
       <p class="identity">${fullName}</p>
-      <p class="lead">Professora na Bahia, pesquisadora em Montpellier e pioneira da Matemática. Siga a trajetória de Eliza Maria Ferreira Veras da Silva e monte uma feira escolar para contá-la.</p>
+      <p class="lead">Da sala de aula na Bahia à pesquisa em Montpellier. Explore o caminho da professora e matemática, reúna os registros e conte sua história em uma feira escolar.</p>
       <div class="actions">${play}${link('Visitar a exposição','#exposicao','secondary','arrow')}</div>
-      <div class="pixel-stats"><span>${icon('clock')} 4 semanas</span><span>${icon('budget')} ${money(budget)} de orçamento</span></div>
-      ${audioControls()}
+      <div class="pixel-meta"><div class="pixel-stats"><span>${icon('clock')} 4 semanas</span><span>${icon('budget')} ${money(budget)} de orçamento</span></div>${audioControls()}</div>
     </div>
-    ${hallMarkup(true)}
+    ${portraitFigure('book',true)}
   </div></section>
-  <section class="shell pixel-collection"><div class="collection-head"><h2>Estações da exposição</h2><a href="#exposicao">Explorar todas <span aria-hidden="true">→</span></a></div>
-  <div class="station-grid">${stations.map((key,index)=>`<a class="station-link" href="#exposicao/${key}"><span class="icon-well">${icon(groups[key].icon)}</span><div><h3>${groups[key].label}</h3><p>${['Da Escola Normal à UFBA.','Uma tese de álgebra defendida em 1977.','Docência, pioneirismo e acesso à pesquisa.'][index]}</p></div>${icon('external')}</a>`).join('')}</div></section>`;
+  <section class="collection-wrap"><div class="shell pixel-collection"><div class="collection-head"><h2>Explore a trajetória</h2><a href="#exposicao">Visitar toda a exposição ${icon('external')}</a></div>
+  <div class="station-grid">${stations.map((key,index)=>`<a class="station-link" href="#exposicao/${key}">
+    <canvas data-display-art="${key}" width="192" height="72" aria-hidden="true"></canvas>
+    <div class="station-copy"><span class="station-context">${['Bahia','Montpellier · 1977','Salvador · UFBA'][index]}</span>
+      <h3>${groups[key].label}</h3><p>${['Da Escola Normal à sala de aula.','Uma tese que investigou como o agrupamento muda uma operação.','Docência, pioneirismo e acesso à pesquisa.'][index]}</p>
+      <span class="station-launch" aria-hidden="true">${icon('external')}</span></div></a>`).join('')}</div></div></section>
+    <section class="shell game-preview-section"><div><h2>O salão da feira</h2><p>Percorra a escola em pixel art e monte a exposição sobre Eliza Maria Ferreira Veras da Silva.</p></div>
+    <figure class="cover-frame">${hallMarkup(true)}<figcaption>Prévia do jogo em pixel art</figcaption></figure></section>`;
 }
 
 function hallMarkup(demo=false) {
   const finished=state?.opened;
   const week=state?gameWeek():1;
   return `<div class="hall-console" data-hall-area>
-    <div class="hall-header"><span><i aria-hidden="true"></i>${demo?'Feira escolar':worldAreas[currentArea()].name}</span><span>${demo?'PRÉVIA DO CENÁRIO':finished?'EXPOSIÇÃO ABERTA':'SEMANA '+week+' / 4'}</span></div>
-    ${demo?'':`<div class="hall-audio">${audioControls()}</div>`}
+    <div class="hall-header"><span><i aria-hidden="true"></i>${demo?'Feira escolar':worldAreas[currentArea()].name}</span>
+      <div class="hall-header-tools"><span class="hall-state">${demo?'Prévia do jogo':finished?'Exposição aberta':'Semana '+week+' de 4'}</span>${demo?'':audioControls()}</div></div>
     <canvas data-hall-canvas width="384" height="224" ${demo?'role="img" aria-label="Salão escolar em pixel art com três estações, estudantes e um mural"':'tabindex="0" role="region" aria-label="Salão jogável. Use as setas ou WASD para caminhar e E para interagir. Toque nas portas para viajar entre os ambientes." aria-describedby="hall-help"'}></canvas>
-    ${demo?`<div class="hall-footer demo-footer"><span>Movimente-se</span><span aria-hidden="true">·</span><span>Investigue</span><span aria-hidden="true">·</span><span>Monte a mostra</span></div>`:
+    ${demo?'':
     `<div class="hall-footer game-controls">
       <div class="walk-pad" role="group" aria-label="Movimentar personagem">
         <button type="button" data-walk="up" aria-label="Andar para cima">↑</button>
@@ -242,10 +282,10 @@ function hallMarkup(demo=false) {
 }
 
 function sourcePage() {
-  return `<div class="shell page legend-page"><header class="page-header"><h1 tabindex="-1">Fontes da exposição</h1><p class="lead">Referências sobre a trajetória de ${fullName}.</p></header>
+  return `<div class="shell page legend-page"><header class="page-header source-hero"><h1 tabindex="-1">Fontes da exposição</h1><p class="lead">Referências sobre a trajetória de ${fullName}.</p></header>
   <section class="block"><h2>História documentada</h2><ul class="source-list">${Object.values(sources).map(([label,url,description])=>`<li><a href="${url}" target="_blank" rel="noopener">${label}</a><span>${description}</span></li>`).join('')}</ul></section>
   <section class="block"><h2>O cenário do jogo</h2><p>A equipe escolar, seus diálogos, o orçamento de R$ 600,00, os fornecedores, as datas de montagem e de pagamento e os contratempos são fictícios. As decisões financeiras são da equipe do jogo. Os mapas são ilustrações esquemáticas.</p><p>A atividade da subtração é uma demonstração didática sobre agrupamento. A pesquisa documentada tratou de estruturas mais avançadas da álgebra.</p></section>
-  ${link('Voltar à exposição','#exposicao','secondary','arrow')}</div>`;
+  <div class="actions">${link('Voltar à exposição','#exposicao','secondary','arrow')}${link('Créditos da mostra','#creditos')}</div></div>`;
 }
 
 function mapInfo(key) {
@@ -293,11 +333,13 @@ function historicalTimeline() {
 
 function exhibit(personal) {
   const formats = personal ? state.decisions : defaults;
-  return `<div class="shell page"><header class="page-header"><h1 tabindex="-1">${personal?'Minha exposição':'Exposição'}</h1><p class="lead">${fullName} · Formação, pesquisa e ensino</p></header>
+  return `<div class="shell page exhibit-page"><header class="page-header exhibit-hero"><div><h1 tabindex="-1">${personal?'Minha exposição':'Exposição'}</h1><p class="exhibit-name">${fullName}</p><p class="lead">Formação, pesquisa e ensino entre a Bahia e Montpellier.</p></div>
+  <img class="exhibit-emblem" src="assets/retrato-eliza.png" width="64" height="64" alt="Retrato ilustrado de Eliza Maria em pixel art"></header>
   ${personal ? wall(formats,true) : ''}
-  <nav class="page-exhibit-nav" aria-label="Estações">${stations.map(key=>`<a href="#${personal?'minha-':''}exposicao/${key}">${groups[key].label}</a>`).join('')}<a href="#fontes">Fontes</a></nav>
+  <nav class="page-exhibit-nav" aria-label="Estações"><a href="#${personal?'minha-':''}exposicao/retratos">Retratos</a>${stations.map(key=>`<a href="#${personal?'minha-':''}exposicao/${key}">${groups[key].label}</a>`).join('')}<a href="#fontes">Fontes</a></nav>
+  ${photoGallery()}
   <section class="exhibit-section" id="map"><h2 tabindex="-1">Da Bahia a Montpellier</h2><p>Siga a formação, a pesquisa e a docência de Eliza Maria Ferreira Veras da Silva.</p>
-    <div class="exhibit-layout"><div>${stationContent('map',formats.map,true)}</div><section aria-label="Biografia em ordem cronológica">${historicalTimeline()}</section></div>
+    <div class="exhibit-layout"><div>${stationContent('map',formats.map,true)}</div><section class="exhibit-timeline" aria-labelledby="chronology-title"><h3 id="chronology-title">Linha do tempo</h3>${historicalTimeline()}</section></div>
   </section>
   <details class="bio-exhibit"><summary>Ler os seis registros da trajetória</summary>
   ${elizaTimeline.map(archiveNoteContent).join('')}</details>
@@ -413,7 +455,8 @@ function game() {
     <div class="game-cash"><span>Saldo disponível</span><strong class="${balance()<0?'negative':''}">${money(balance())}</strong></div>
   </header>
   <div class="pixel-game-layout">
-    <div>${hallMarkup()}${campusMap()}${chapter===1?cityNotebook():''}</div>
+    <div>${hallMarkup()}<button type="button" class="btn primary mobile-goal" data-hall-walk-to>Ir até o objetivo ${icon('arrow')}</button>
+    ${campusMap()}${chapter===1?cityNotebook():''}</div>
     <aside class="questbook" aria-label="Diário da equipe">
       <div class="questbook-head"><h2>Diário da equipe</h2><span>${done}/3</span></div>
       <p class="quest-hint">${chapter===1&&state.cityCards.length===4 ? routeComplete()?'A rota está na parede. Escolha como o público vai explorá-la.':'Use as pistas dos cartões para organizar a rota na parede.' : missionHints[chapter]}</p>
@@ -745,7 +788,7 @@ function finalPage() {
   return `<div class="shell page pixel-finish"><header class="page-header"><h1 tabindex="-1">A exposição abre</h1><p class="lead">As três estações estão montadas. Receba os visitantes e conte a trajetória de ${fullName}.</p></header>
   <div class="pixel-game-layout"><div>${hallMarkup()}${campusMap()}</div><aside>${visitorPanel()}${journalShortcut()}</aside></div>
   ${timelineGame()}
-  ${report()}<div class="actions">${link('Visitar minha exposição','#minha-exposicao','primary','arrow')}${press('Rejogar','reset','secondary')}${press('Ver orçamento','budget','secondary','budget')}${link('Voltar à exposição','#exposicao')}</div></div>`;
+  ${report()}<div class="actions">${link('Visitar minha exposição','#minha-exposicao','primary','arrow')}${press('Rejogar','reset','secondary')}${press('Ver orçamento','budget','secondary','budget')}${link('Voltar à exposição','#exposicao')}${link('Créditos da mostra','#creditos')}</div></div>`;
 }
 
 function openDialog(title, body, trigger) {
@@ -924,7 +967,11 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if (!button || button.disabled) return;
   const {action,chapter,place,equation:grouping,edit,station,move,direction,hallOpen}=button.dataset;
-  if (button.hasAttribute('data-audio-toggle')) {
+  if (button.hasAttribute('data-photo-id')) {
+    const photo=elizaPhotos[button.dataset.photoId];
+    if(photo)openDialog('Retrato de Eliza Maria',`<figure class="eliza-enlarged"><img src="${photo.file}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}">
+      <figcaption><strong>${photo.title}</strong><span>Fonte da imagem · ${photoCredit(photo)}</span></figcaption></figure>`,button);
+  } else if (button.hasAttribute('data-audio-toggle')) {
     gameAudio.toggle();
   } else if(button.hasAttribute('data-read-archive')) {
     openArchive(button.dataset.readArchive,button);
@@ -1100,7 +1147,6 @@ window.addEventListener('hashchange',()=>{
   render({focus:true,scroll:true});
 });
 
-document.getElementById('brand-mark').innerHTML=icon('route');
 render();
 
 document.querySelector('.skip').addEventListener('click',event=>{
